@@ -24,6 +24,7 @@ The app is a single-page static application in `index.html`. Jekyll serves and c
 User actions add or edit users and expenses. The app saves the arrays to `localStorage`, recalculates totals and balances, then renders the UI. A greedy settlement pass matches debtors to creditors and returns an optimized transaction list. Share codes and URL hashes encode compact JSON as base62 (prefix `s`; older Base64 codes start with `J` and still decode); JSON files are imported/exported through browser APIs.
 
 ## Gotchas
+- Use `ask()`, `showMessage()` and `showFieldError()` instead of `confirm`, `prompt` and `alert`. `ask()` falls back to the built-in pop-ups only where `<dialog>` is missing.
 - CDN tags carry `integrity` hashes: changing a library version requires a new hash, or the browser blocks the file.
 - In-page link targets must be 10 characters or fewer; longer URL hashes are read as share codes.
 - `_config.yml` excludes internal notes and documents from the public site; add new internal files there.
