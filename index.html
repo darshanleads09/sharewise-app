@@ -28,7 +28,7 @@
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style>
     body { background: #f4f6f9; }
     .site-header { background: #0056b3; color: #fff; }
@@ -142,7 +142,8 @@
                 <option value="" disabled>-- Select users to split --</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-success w-100">Add Expense</button>
+            <button type="submit" id="saveExpense" class="btn btn-success w-100">Add Expense</button>
+            <button type="button" id="cancelEdit" class="btn btn-outline-primary w-100 mt-2" hidden>Cancel Edit</button>
           </form>
         </section>
 
@@ -234,7 +235,7 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     $(document).ready(() => {
       // Load data from localStorage if available
@@ -250,7 +251,28 @@
       // Names and descriptions can come from shared links or files, so show them as plain text, never as HTML
       const escapeHtml = value => String(value).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
 
+      // The expense being edited. It stays in the list until the changes are saved.
+      let editingExpense = null;
+
+      const setEditingExpense = (expense) => {
+        editingExpense = expense;
+        $("#expTitle").text(expense ? 'Edit Expense' : 'Add Expense');
+        $("#saveExpense").text(expense ? 'Save Changes' : 'Add Expense');
+        $("#cancelEdit").prop("hidden", !expense);
+      };
+
+      const resetExpenseForm = () => {
+        $("#expenseDescription").val("");
+        $("#expenseAmount").val("");
+        $("#expensePaidBy").val("");
+        $("#expenseSplitAmong").val([]);
+        setEditingExpense(null);
+      };
+
       const updateUI = () => {
+        // Stop editing if the expense was deleted or replaced by imported data
+        if (editingExpense && !expenses.includes(editingExpense)) resetExpenseForm();
+
         $("#userList").empty();
         $("#expenseList").empty();
         $("#balances").empty();
@@ -678,17 +700,19 @@
       $(document).on("click", ".edit-user", function () {
         const index = $(this).data("index");
         const userName = users[index];
-        const newUserName = prompt("Edit user name:", userName);
-        if (newUserName && newUserName.trim() && newUserName !== userName) {
+        const newUserName = (prompt("Edit user name:", userName) || '').trim();
+        if (newUserName && newUserName !== userName) {
           if (users.includes(newUserName)) {
             alert('A user with this name already exists!');
             return;
           }
-          users[index] = newUserName.trim();
+          users[index] = newUserName;
           expenses.forEach(expense => {
-            if (expense.paidBy === userName) expense.paidBy = newUserName.trim();
-            expense.splitAmong = expense.splitAmong.map(person => person === userName ? newUserName.trim() : person);
+            if (expense.paidBy === userName) expense.paidBy = newUserName;
+            expense.splitAmong = expense.splitAmong.map(person => person === userName ? newUserName : person);
           });
+          // Keep the person selected if the expense form is already filled in
+          $("#expensePaidBy option, #expenseSplitAmong option").filter((_, option) => option.value === userName).val(newUserName);
           saveToLocalStorage();
           updateUI();
         }
@@ -744,19 +768,13 @@
           return;
         }
 
-        expenses.push({
-          description,
-          amount,
-          paidBy,
-          splitAmong
-        });
+        if (editingExpense) {
+          Object.assign(editingExpense, { description, amount, paidBy, splitAmong });
+        } else {
+          expenses.push({ description, amount, paidBy, splitAmong });
+        }
         
-        // Reset form completely
-        $("#expenseDescription").val("");
-        $("#expenseAmount").val("");
-        $("#expensePaidBy").val("");
-        $("#expenseSplitAmong").val([]);
-        
+        resetExpenseForm();
         saveToLocalStorage();
         updateUI();
       });
@@ -788,13 +806,13 @@
         $("#expensePaidBy").val(expense.paidBy);
         $("#expenseSplitAmong").val(expense.splitAmong);
 
-        expenses.splice(index, 1);
-        saveToLocalStorage();
-        updateUI();
+        setEditingExpense(expense);
         
         // Scroll to form
         $('html, body').animate({scrollTop: $('#addExpenseForm').offset().top - 100}, 500);
       });
+
+      $("#cancelEdit").click(resetExpenseForm);
 
       $(document).on("click", ".delete-expense", function () {
         const index = $(this).closest("tr").data("index");
@@ -816,6 +834,9 @@
       // Load shared data on page load
       loadSharedData();
       updateUI();
+
+      // Also load a share link opened in a tab that already shows the app
+      window.addEventListener('hashchange', loadSharedData);
     });
   </script>
 </body>
