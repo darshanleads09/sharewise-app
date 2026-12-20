@@ -3,7 +3,7 @@ _Stable. Update when the stack, tooling or environment changes._
 
 ## Stack
 - Languages / runtimes: HTML5, CSS, and browser JavaScript
-- Frameworks / key libraries: Bootstrap 4.5.2, jQuery 3.6.0, Jekyll configuration
+- Frameworks / key libraries: Bootstrap 4.5.2 (CSS only), Jekyll configuration
 - Data stores / external services: browser `localStorage`; no backend database; optional Google Analytics/Tag Manager placeholders
 
 ## Commands

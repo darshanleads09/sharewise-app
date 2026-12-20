@@ -15,7 +15,7 @@ The app is a single-page static application in `index.html`. Jekyll serves and c
 ## Patterns and conventions
 - Application state is held in JavaScript arrays for users and expenses.
 - Persistence uses `sharewise_users` and `sharewise_expenses` keys in browser `localStorage`.
-- UI updates are handled with jQuery selectors and delegated event handlers.
+- The app uses plain DOM code, no jQuery. `updateUI()` rebuilds the lists; their buttons are handled on the list with `onListClick()`.
 - Any user-supplied text placed in an HTML template must go through `escapeHtml()`.
 - Balances and settlements are recalculated on UI refresh.
 - Import/share operations validate data with `isValidData()` and confirm replacement of existing local state.

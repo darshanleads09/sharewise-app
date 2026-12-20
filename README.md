@@ -44,11 +44,11 @@ Not reliably. The page needs an internet connection to load.
 
 ## Run it locally
 
-There is no build step. Download or clone the repository and open `index.html` in a browser. You need an internet connection, because Bootstrap and jQuery load from a CDN.
+There is no build step. Download or clone the repository and open `index.html` in a browser. You need an internet connection, because Bootstrap loads from a CDN.
 
 ## Built with
 
-HTML, CSS, JavaScript, Bootstrap 4 and jQuery, hosted on GitHub Pages.
+HTML, CSS, JavaScript and Bootstrap 4, hosted on GitHub Pages.
 
 ## Disclaimer
 

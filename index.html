@@ -60,6 +60,7 @@
     .dialog-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
     #message.show { position: fixed; z-index: 10; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 1rem; width: max-content; max-width: calc(100vw - 2rem); padding: .75rem 1rem; border-radius: .5rem; background: #212529; color: #fff; box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .3); }
     #closeMessage { flex-shrink: 0; }
+    #addExpenseForm { scroll-margin-top: 100px; }
     @media (pointer: coarse) { .btn-sm { min-width: 44px; min-height: 44px; } }
     @media (max-width: 575px) { .panel { padding: 1rem; } .table td, .table th { padding: .5rem; } }
   </style>
@@ -267,9 +268,8 @@
     <button type="button" id="closeMessage" class="btn btn-sm btn-light" hidden>Close</button>
   </div>
 
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
-    $(document).ready(() => {
+    (() => {
       // Load data from localStorage if available
       const users = JSON.parse(localStorage.getItem('sharewise_users') || '[]');
       const expenses = JSON.parse(localStorage.getItem('sharewise_expenses') || '[]');
@@ -393,15 +393,15 @@
 
       const setEditingExpense = (expense) => {
         editingExpense = expense;
-        $("#expTitle").text(expense ? 'Edit Expense' : 'Add Expense');
-        $("#saveExpense").text(expense ? 'Save Changes' : 'Add Expense');
-        $("#cancelEdit").prop("hidden", !expense);
+        byId('expTitle').textContent = expense ? 'Edit Expense' : 'Add Expense';
+        byId('saveExpense').textContent = expense ? 'Save Changes' : 'Add Expense';
+        byId('cancelEdit').hidden = !expense;
       };
 
       const resetExpenseForm = () => {
-        $("#expenseDescription").val("");
-        $("#expenseAmount").val("");
-        $("#expensePaidBy").val("");
+        byId('expenseDescription').value = '';
+        byId('expenseAmount').value = '';
+        byId('expensePaidBy').value = '';
         setSplit([]);
         setEditingExpense(null);
       };
@@ -410,13 +410,7 @@
         // Stop editing if the expense was deleted or replaced by imported data
         if (editingExpense && !expenses.includes(editingExpense)) resetExpenseForm();
 
-        $("#userList").empty();
-        $("#expenseList").empty();
-        $("#balances").empty();
-        $("#userOwesList").empty();
-
-        users.forEach((user, index) => {
-          $("#userList").append(`
+        byId('userList').innerHTML = users.map((user, index) => `
             <li class='list-group-item d-flex justify-content-between align-items-center'>
               ${escapeHtml(user)}
               <span>
@@ -428,11 +422,9 @@
                 </button>
               </span>
             </li>
-          `);
-        });
+          `).join('');
 
-        expenses.forEach((expense, index) => {
-          $("#expenseList").append(`
+        byId('expenseList').innerHTML = expenses.map((expense, index) => `
             <tr data-index='${index}'>
               <td>${escapeHtml(expense.description)}</td>
               <td>₹${expense.amount.toFixed(2)}</td>
@@ -447,11 +439,10 @@
                 </button>
               </td>
             </tr>
-          `);
-        });
+          `).join('');
 
         const expenseTotal = expenses.reduce((sum, expense) => sum + Number(expense.amount || 0), 0);
-        $("#expenseTotal").text(`₹${expenseTotal.toFixed(2)}`);
+        byId('expenseTotal').textContent = `₹${expenseTotal.toFixed(2)}`;
 
         const balances = {};
         users.forEach(user => {
@@ -468,11 +459,11 @@
           });
         });
 
-        Object.entries(balances).forEach(([user, balance]) => {
+        byId('balances').innerHTML = Object.entries(balances).map(([user, balance]) => {
           const balanceClass = balance > 0 ? 'text-success' : balance < 0 ? 'text-danger' : 'text-muted';
           const balanceText = balance > 0 ? `gets back ₹${balance.toFixed(2)}` : balance < 0 ? `owes ₹${Math.abs(balance).toFixed(2)}` : 'settled up';
-          $("#balances").append(`<li class='list-group-item d-flex justify-content-between'><span>${escapeHtml(user)}</span><span class='${balanceClass} font-weight-bold'>${balanceText}</span></li>`);
-        });
+          return `<li class='list-group-item d-flex justify-content-between'><span>${escapeHtml(user)}</span><span class='${balanceClass} font-weight-bold'>${balanceText}</span></li>`;
+        }).join('');
 
         // Create optimized settlements using a greedy algorithm
         const settlements = [];
@@ -501,9 +492,9 @@
           if (Math.abs(creditors[j][1]) < 0.01) j++;
         }
 
-        settlements.forEach(settlement => {
-          $("#userOwesList").append(`<li class='list-group-item'><strong>${escapeHtml(settlement.from)}</strong> owes <strong>${escapeHtml(settlement.to)}</strong>: <span class='text-success'>₹${settlement.amount.toFixed(2)}</span></li>`);
-        });
+        byId('userOwesList').innerHTML = settlements.map(settlement =>
+          `<li class='list-group-item'><strong>${escapeHtml(settlement.from)}</strong> owes <strong>${escapeHtml(settlement.to)}</strong>: <span class='text-success'>₹${settlement.amount.toFixed(2)}</span></li>`
+        ).join('');
 
         populateDropdowns();
       };
@@ -732,9 +723,9 @@
         window.history.replaceState({}, document.title, window.location.pathname);
       };
 
-      $("#addUserForm").submit(e => {
+      byId('addUserForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const userName = $("#userName").val().trim();
+        const userName = byId('userName').value.trim();
         if (!userName) {
           showFieldError(byId('userName'), 'Enter a name.');
           return;
@@ -744,13 +735,20 @@
           return;
         }
         users.push(userName);
-        $("#userName").val("");
+        byId('userName').value = '';
         saveToLocalStorage();
         updateUI();
       });
 
-      $(document).on("click", ".edit-user", async function () {
-        const index = $(this).data("index");
+      // The lists are rebuilt on every change, so their buttons are handled on the list itself
+      const onListClick = (listId, buttonClass, action) => {
+        byId(listId).addEventListener('click', (e) => {
+          const button = e.target.closest(`.${buttonClass}`);
+          if (button) action(Number(button.closest('[data-index]').dataset.index));
+        });
+      };
+
+      onListClick('userList', 'edit-user', async (index) => {
         const userName = users[index];
         const newUserName = await ask({
           title: `Rename ${userName}`,
@@ -769,13 +767,14 @@
           expense.splitAmong = expense.splitAmong.map(person => person === userName ? newUserName : person);
         });
         // Keep the person selected if the expense form is already filled in
-        $("#expensePaidBy option, #expenseSplitAmong input").filter((_, field) => field.value === userName).val(newUserName);
+        document.querySelectorAll('#expensePaidBy option, #expenseSplitAmong input').forEach(field => {
+          if (field.value === userName) field.value = newUserName;
+        });
         saveToLocalStorage();
         updateUI();
       });
 
-      $(document).on("click", ".delete-user", async function () {
-        const index = $(this).data("index");
+      onListClick('userList', 'delete-user', async (index) => {
         const userName = users[index];
         // An expense goes too if this person paid for it or is the only one sharing it
         const isRemoved = expense => expense.paidBy === userName || expense.splitAmong.every(person => person === userName);
@@ -803,11 +802,11 @@
         updateUI();
       });
 
-      $("#addExpenseForm").submit(e => {
+      byId('addExpenseForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const description = $("#expenseDescription").val().trim();
-        const amount = parseFloat($("#expenseAmount").val().trim());
-        const paidBy = $("#expensePaidBy").val();
+        const description = byId('expenseDescription').value.trim();
+        const amount = parseFloat(byId('expenseAmount').value);
+        const paidBy = byId('expensePaidBy').value;
         const splitAmong = getSplit();
 
         if (!description) {
@@ -836,45 +835,40 @@
       });
 
       const populateDropdowns = () => {
-        const paidByValue = $("#expensePaidBy").val();
+        const paidByValue = byId('expensePaidBy').value;
         const splitAmongValue = getSplit();
         
-        $("#expensePaidBy").empty().append('<option value="" disabled selected>Paid by</option>');
-        $("#expenseSplitAmong").empty();
-        
-        users.forEach(user => {
-          $("#expensePaidBy").append(`<option value='${escapeHtml(user)}'>${escapeHtml(user)}</option>`);
-          $("#expenseSplitAmong").append(`<label class='check-row'><input type='checkbox' value='${escapeHtml(user)}'>${escapeHtml(user)}</label>`);
-        });
-        if (users.length === 0) {
-          $("#expenseSplitAmong").append("<p class='small text-muted mb-0 p-2'>Add users first, then choose who shares the expense.</p>");
-        }
+        byId('expensePaidBy').innerHTML = '<option value="" disabled selected>Paid by</option>' +
+          users.map(user => `<option value='${escapeHtml(user)}'>${escapeHtml(user)}</option>`).join('');
+        byId('expenseSplitAmong').innerHTML =
+          users.map(user => `<label class='check-row'><input type='checkbox' value='${escapeHtml(user)}'>${escapeHtml(user)}</label>`).join('') ||
+          "<p class='small text-muted mb-0 p-2'>Add users first, then choose who shares the expense.</p>";
         byId('splitAllRow').hidden = users.length === 0;
         
         // Restore selections if still valid
-        if (users.includes(paidByValue)) $("#expensePaidBy").val(paidByValue);
+        if (users.includes(paidByValue)) byId('expensePaidBy').value = paidByValue;
         setSplit(splitAmongValue);
       };
 
-      $(document).on("click", ".edit-expense", function () {
-        const index = $(this).closest("tr").data("index");
+      onListClick('expenseList', 'edit-expense', (index) => {
         const expense = expenses[index];
 
-        $("#expenseDescription").val(expense.description);
-        $("#expenseAmount").val(expense.amount);
-        $("#expensePaidBy").val(expense.paidBy);
+        byId('expenseDescription').value = expense.description;
+        byId('expenseAmount').value = expense.amount;
+        byId('expensePaidBy').value = expense.paidBy;
         setSplit(expense.splitAmong);
 
         setEditingExpense(expense);
         
-        // Scroll to form
-        $('html, body').animate({scrollTop: $('#addExpenseForm').offset().top - 100}, 500);
+        // Scroll to form, without animation for people who prefer less motion
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        byId('addExpenseForm').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
       });
 
-      $("#cancelEdit").click(resetExpenseForm);
+      byId('cancelEdit').addEventListener('click', resetExpenseForm);
 
-      $(document).on("click", ".delete-expense", async function () {
-        const expense = expenses[$(this).closest("tr").data("index")];
+      onListClick('expenseList', 'delete-expense', async (index) => {
+        const expense = expenses[index];
         const confirmed = await ask({
           title: 'Delete this expense?',
           text: `${expense.description}, ₹${expense.amount.toFixed(2)}, paid by ${expense.paidBy}`,
@@ -888,12 +882,12 @@
       });
 
       // Share button handlers
-      $("#shareButton").click(generateShareLink);
-      $("#copyCodeButton").click(copyShareCode);
-      $("#importCodeButton").click(importShareCode);
-      $("#exportButton").click(exportToFile);
-      $("#importButton").click(() => $("#fileInput").click());
-      $("#fileInput").change(importFromFile);
+      byId('shareButton').addEventListener('click', generateShareLink);
+      byId('copyCodeButton').addEventListener('click', copyShareCode);
+      byId('importCodeButton').addEventListener('click', importShareCode);
+      byId('exportButton').addEventListener('click', exportToFile);
+      byId('importButton').addEventListener('click', () => byId('fileInput').click());
+      byId('fileInput').addEventListener('change', importFromFile);
 
       // Load shared data on page load
       loadSharedData();
@@ -901,7 +895,7 @@
 
       // Also load a share link opened in a tab that already shows the app
       window.addEventListener('hashchange', loadSharedData);
-    });
+    })();
   </script>
 </body>
 </html>
