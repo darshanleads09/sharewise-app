@@ -18,7 +18,7 @@ The app is a single-page static application in `index.html`. Jekyll serves and c
 - UI updates are handled with jQuery selectors and delegated event handlers.
 - Any user-supplied text placed in an HTML template must go through `escapeHtml()`.
 - Balances and settlements are recalculated on UI refresh.
-- Import/share operations confirm replacement of existing local state.
+- Import/share operations validate data with `isValidData()` and confirm replacement of existing local state.
 
 ## Data and control flow
 User actions add or edit users and expenses. The app saves the arrays to `localStorage`, recalculates totals and balances, then renders the UI. A greedy settlement pass matches debtors to creditors and returns an optimized transaction list. Share codes and URL hashes encode compact JSON as base62 (prefix `s`; older Base64 codes start with `J` and still decode); JSON files are imported/exported through browser APIs.

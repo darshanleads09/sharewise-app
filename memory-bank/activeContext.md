@@ -12,6 +12,7 @@ _Volatile. Overwrite each session; keep under ~60 lines. Last updated: 2026-12-2
 - `index.html`: delete-user handler now loops backwards, so no expense is skipped; Total row made bold with the Bootstrap 4 class (browser-tested).
 - `index.html`: share codes are now compact and alphanumeric (about 5x shorter); touch devices open the native share sheet. Old links still load. See decisions/0001.
 - `index.html`: user text goes through `escapeHtml()` before it is inserted as HTML (fixes XSS via links, codes, and files).
+- `index.html`: `isValidData()` rejects malformed links, codes, and files before saving; settlement loop no longer freezes on an exact 1 paisa balance.
 
 ## Next steps
 1. Test share links on a real iPhone (WhatsApp, Messages).

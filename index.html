@@ -285,7 +285,7 @@
           
           const settleAmount = Math.min(-debtAmount, creditAmount);
           
-          if (settleAmount > 0.01) { // Ignore amounts less than 1 paisa
+          if (settleAmount >= 0.01) { // Ignore amounts less than 1 paisa
             settlements.push({ from: debtor, to: creditor, amount: settleAmount });
             
             debtors[i][1] += settleAmount;
@@ -364,6 +364,21 @@
           console.error('Failed to decode data:', e);
           return null;
         }
+      };
+      
+      // Check shared or imported data before it replaces the saved data.
+      // People missing from the user list are allowed: older data can contain them.
+      const isValidData = (data) => {
+        const isName = value => typeof value === 'string' && value.trim() !== '';
+        return Boolean(data) &&
+          Array.isArray(data.users) && data.users.every(isName) &&
+          Array.isArray(data.expenses) && data.expenses.every(expense =>
+            Boolean(expense) &&
+            typeof expense.description === 'string' &&
+            Number.isFinite(expense.amount) && expense.amount > 0 &&
+            isName(expense.paidBy) &&
+            Array.isArray(expense.splitAmong) && expense.splitAmong.length > 0 && expense.splitAmong.every(isName)
+          );
       };
       
       // Generate shareable link with URL hash
@@ -468,7 +483,7 @@
         if (!code) return;
         
         const data = decodeData(code);
-        if (!data || !data.users || !data.expenses) {
+        if (!isValidData(data)) {
           alert('❌ Invalid share code. Please check and try again.');
           return;
         }
@@ -512,7 +527,7 @@
         reader.onload = (e) => {
           try {
             const data = JSON.parse(e.target.result);
-            if (!data.users || !data.expenses) {
+            if (!isValidData(data)) {
               alert('❌ Invalid file format.');
               return;
             }
@@ -556,7 +571,7 @@
             const data = decodeData(hash);
             console.log('Decoded data:', data ? 'Success' : 'Failed');
             
-            if (data && data.users && data.expenses) {
+            if (isValidData(data)) {
               // For iOS, use setTimeout to avoid blocking
               setTimeout(() => {
                 const shouldLoad = confirm(`Load shared data?\n\n${data.users.length} users\n${data.expenses.length} expenses\n\nThis will replace your current data.`);
