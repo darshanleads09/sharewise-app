@@ -31,25 +31,17 @@ Open [Bing Webmaster Tools](https://www.bing.com/webmasters) and import the site
 
 In the **About** box of the repository, add the live site as the website. It is a useful link to the app.
 
-### 4. Analytics (optional)
+## Visitor counts
 
-The placeholder Google Analytics and Tag Manager code was removed because its IDs were not real. To use Google Analytics, create a web data stream for the live URL, then add this before `</head>` with your own ID:
+The app counts visits with [GoatCounter](https://darshanleads09.goatcounter.com). On the dashboard:
 
-```html
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR_ID"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-YOUR_ID', {
-    page_location: location.origin + location.pathname,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
-</script>
-```
+- `/sharewise-app/`: visits
+- `share-tapped`: someone used a share button with expenses to send
+- `shared-bill-opened`: someone loaded a bill from a shared link
 
-Keep the `page_location` line: share links hold people's names and expenses after the `#`, and it keeps them out of the reported page address. Check whether you need a privacy notice or cookie consent before turning analytics on.
+Many opened bills per share means that sharing is bringing people in. The numbers are a guide: ad blockers hide some visitors. To leave out your own visits, add your IP address to the ignored addresses in the GoatCounter settings.
+
+The code is the `count()` function in `index.html`. Only pass it fixed names. Share links hold people's names and expenses after the `#`, so never send the page address.
 
 ## When you change the page
 

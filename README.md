@@ -36,6 +36,10 @@ Sharewise is a free web app for splitting bills with friends, roommates and trav
 
 In your own browser, on your device. They are not uploaded to a Sharewise server. Clearing your browser data deletes them, so export a file if you want a backup.
 
+### Does Sharewise track me?
+
+It counts visits, shares and opened links with [GoatCounter](https://www.goatcounter.com/), which does not use cookies. Names, descriptions and amounts are never part of that count. Browsers that send a Global Privacy Control signal are not counted.
+
 ### Who can see a link I share?
 
 Anyone who has it. The link itself contains the names and expenses, so send it only to people you trust. It is a copy, so later changes need a new link.

@@ -17,6 +17,7 @@ _Volatile. Overwrite each session; keep under ~60 lines. Last updated: 2026-12-2
 - Step 1: editing keeps the expense in the list until saved (`editingExpense`), renames are trimmed before the duplicate check, share links load in an already open tab (`hashchange`), CDN files have integrity hashes.
 - Step 2 done: "Split among" is checkboxes with Select all; `ask()` (one `<dialog>`) replaces confirm/prompt, `showMessage()` replaces alert, `showFieldError()` shows form errors.
 - Growth changes: "Send Who Owes Whom" summary, shared links load at once when the app is empty, "Start New Group".
+- Visitor counter added (GoatCounter, own request code): visits, `share-tapped`, `shared-bill-opened`.
 
 ## Next steps
 - Step 3 done: jQuery removed. Step 4 done: dark mode (follows the device) and Indian number format. Keep Bootstrap 4.

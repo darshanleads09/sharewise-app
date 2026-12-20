@@ -24,6 +24,7 @@ The app is a single-page static application in `index.html`. Jekyll serves and c
 User actions add or edit users and expenses. The app saves the arrays to `localStorage`, recalculates totals and balances, then renders the UI. A greedy settlement pass matches debtors to creditors and returns an optimized transaction list. Share codes and URL hashes encode compact JSON as base62 (prefix `s`; older Base64 codes start with `J` and still decode); JSON files are imported/exported through browser APIs.
 
 ## Gotchas
+- `count()` sends visits and two events to GoatCounter from the live host only. Pass fixed names only, never user data or the page address. No outside script is loaded.
 - Colours are CSS variables on `:root` with a dark set in `prefers-color-scheme: dark`; use the variables, and check new Bootstrap components in dark mode.
 - Show amounts with `formatMoney()` (Indian digit grouping).
 - Use `ask()`, `showMessage()` and `showFieldError()` instead of `confirm`, `prompt` and `alert`. `ask()` falls back to the built-in pop-ups only where `<dialog>` is missing.

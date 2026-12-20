@@ -275,6 +275,8 @@
       <p>Each expense is split equally between the people you choose. Sharewise compares what each person paid with their share, then matches those who owe with those who are owed, so fewer payments are needed.</p>
       <h3 class="h6">Where are my expenses stored?</h3>
       <p>In your own browser, on your device. They are not uploaded to a Sharewise server. Clearing your browser data deletes them, so use Export to File to keep a backup.</p>
+      <h3 class="h6">Does Sharewise track me?</h3>
+      <p>It counts visits, shares and opened links with GoatCounter, which does not use cookies. Names, descriptions and amounts are never part of that count.</p>
       <h3 class="h6">Who can see a link I share?</h3>
       <p>Anyone who has it. The link itself contains the names and expenses, so send it only to people you trust. It is a copy, so later changes need a new link.</p>
       <h3 class="h6">Can I use it for a group trip or a shared flat?</h3>
@@ -326,6 +328,24 @@
       // Show amounts the Indian way, such as ₹1,20,000.00
       const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
       const formatMoney = amount => rupees.format(amount);
+
+      // === VISITOR COUNTER ===
+
+      // Counts visits and shares with GoatCounter, without cookies or an outside script.
+      // Only pass fixed names here: never people's names, amounts, share codes or the page address.
+      const count = (name, isEvent = true) => {
+        if (window.location.hostname !== 'darshanleads09.github.io') return; // Only the live site
+        if (navigator.webdriver || navigator.globalPrivacyControl) return; // Automated browsers, and people who opt out of tracking
+        const params = new URLSearchParams({ p: name, s: window.screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+        if (isEvent) {
+          params.set('e', 'true');
+        } else if (document.referrer && !document.referrer.startsWith(window.location.origin)) {
+          params.set('r', new URL(document.referrer).origin); // The site a visitor came from, not the page
+        }
+        fetch(`https://darshanleads09.goatcounter.com/count?${params}`, {
+          mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
+        }).catch(() => {}); // Blocked or offline: the app works the same without it
+      };
 
       // === MESSAGES AND DIALOGS ===
 
@@ -667,6 +687,7 @@
       // On phones and tablets, open the share sheet so the link is sent as a real, tappable URL.
       // Elsewhere, copy the same content.
       const shareOrCopy = (content, name) => {
+        count('share-tapped');
         const plainText = [content.text, content.url].filter(Boolean).join('\n');
         if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
           navigator.share(content).catch((err) => {
@@ -709,6 +730,7 @@
           showMessage('Add at least one user and one expense before sharing.');
           return;
         }
+        count('share-tapped');
         copyText(encodeData(), 'Share code');
       };
       
@@ -796,7 +818,10 @@
           return;
         }
         const loaded = await offerData(data, 'Load shared expenses?');
-        if (loaded) byId('owes').scrollIntoView(); // What people open a shared link to see
+        if (loaded) {
+          count('shared-bill-opened');
+          byId('owes').scrollIntoView(); // What people open a shared link to see
+        }
         // Remove the data from the address so a reload does not ask again
         window.history.replaceState({}, document.title, window.location.pathname);
       };
@@ -984,6 +1009,7 @@
       byId('fileInput').addEventListener('change', importFromFile);
 
       // Load shared data on page load
+      count('/sharewise-app/', false);
       updateUI();
       loadSharedData();
 
