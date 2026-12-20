@@ -144,7 +144,7 @@
             </thead>
             <tbody id="expenseList"></tbody>
             <tfoot>
-              <tr class="table-light fw-bold">
+              <tr class="table-light font-weight-bold">
                 <td>Total</td>
                 <td id="expenseTotal">₹0.00</td>
                 <td colspan="3"></td>
@@ -582,13 +582,15 @@
         if (confirm(`Are you sure you want to delete user: ${userName}?`)) {
           users.splice(index, 1);
           // Remove user from expenses
-          expenses.forEach((expense, i) => {
+          // Loop backwards so removing an expense does not skip the next one
+          for (let i = expenses.length - 1; i >= 0; i--) {
+            const expense = expenses[i];
             expense.splitAmong = expense.splitAmong.filter(person => person !== userName);
             // If no one left to split among, or payer was deleted, remove expense
             if (expense.splitAmong.length === 0 || expense.paidBy === userName) {
               expenses.splice(i, 1);
             }
-          });
+          }
           saveToLocalStorage();
           updateUI();
         }
