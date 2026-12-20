@@ -20,7 +20,7 @@ The app is a single-page static application in `index.html`. Jekyll serves and c
 - Import/share operations confirm replacement of existing local state.
 
 ## Data and control flow
-User actions add or edit users and expenses. The app saves the arrays to `localStorage`, recalculates totals and balances, then renders the UI. A greedy settlement pass matches debtors to creditors and returns an optimized transaction list. Share codes and URL hashes encode JSON; JSON files are imported/exported through browser APIs.
+User actions add or edit users and expenses. The app saves the arrays to `localStorage`, recalculates totals and balances, then renders the UI. A greedy settlement pass matches debtors to creditors and returns an optimized transaction list. Share codes and URL hashes encode compact JSON as base62 (prefix `s`; older Base64 codes start with `J` and still decode); JSON files are imported/exported through browser APIs.
 
 ## Gotchas
 - Settlement values below one paisa are ignored.

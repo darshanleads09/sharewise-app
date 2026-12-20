@@ -302,16 +302,61 @@
 
       // === SHARING FUNCTIONS ===
       
-      // Encode data to Base64
+      // Share codes use letters and digits only: messaging apps (notably on iPhone)
+      // can cut a link short at characters such as "=", "+" or "/".
+      const SHARE_ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+      const SHARE_PREFIX = 's'; // Older Base64 codes always start with "J"
+
+      // Encode data as a compact share code
       const encodeData = () => {
-        const data = { users, expenses };
-        return btoa(encodeURIComponent(JSON.stringify(data)));
+        // Refer to people by position in the user list; keep the name if they are not in it
+        const toRef = name => users.includes(name) ? users.indexOf(name) : name;
+        const allUsers = JSON.stringify(users);
+        const rows = expenses.map(({ description, amount, paidBy, splitAmong }) => {
+          const row = [description, amount, toRef(paidBy)];
+          // Leave the split out when it is simply everyone
+          if (JSON.stringify(splitAmong) !== allUsers) row.push(splitAmong.map(toRef));
+          return row;
+        });
+        const bytes = new TextEncoder().encode(JSON.stringify([users, rows]));
+        let number = BigInt('0x' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join(''));
+        const base = BigInt(62);
+        let code = '';
+        while (number > 0) {
+          code = SHARE_ALPHABET[Number(number % base)] + code;
+          number /= base;
+        }
+        return SHARE_PREFIX + code;
       };
       
-      // Decode data from Base64
+      // Decode a share code (compact format, or Base64 from older links)
       const decodeData = (encoded) => {
         try {
-          return JSON.parse(decodeURIComponent(atob(encoded)));
+          encoded = encoded.trim();
+          if (!encoded.startsWith(SHARE_PREFIX)) {
+            return JSON.parse(decodeURIComponent(atob(encoded)));
+          }
+          const base = BigInt(62);
+          let number = BigInt(0);
+          for (const char of encoded.slice(SHARE_PREFIX.length)) {
+            const digit = SHARE_ALPHABET.indexOf(char);
+            if (digit < 0) throw new Error('Unexpected character in share code');
+            number = number * base + BigInt(digit);
+          }
+          let hex = number.toString(16);
+          if (hex.length % 2) hex = '0' + hex;
+          const bytes = Uint8Array.from(hex.match(/../g), pair => parseInt(pair, 16));
+          const [sharedUsers, rows] = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+          const toName = ref => typeof ref === 'number' ? sharedUsers[ref] : ref;
+          return {
+            users: sharedUsers,
+            expenses: rows.map(([description, amount, paidBy, splitAmong]) => ({
+              description,
+              amount,
+              paidBy: toName(paidBy),
+              splitAmong: splitAmong ? splitAmong.map(toName) : [...sharedUsers]
+            }))
+          };
         } catch (e) {
           console.error('Failed to decode data:', e);
           return null;
@@ -335,6 +380,21 @@
           return;
         }
         
+        // On phones and tablets, open the share sheet so the link is sent as a real, tappable URL
+        if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+          navigator.share({ title: 'Sharewise expenses', url: shareUrl }).catch((err) => {
+            if (err.name === 'AbortError') return; // User closed the share sheet
+            console.error('Share error:', err);
+            copyShareLink(shareUrl);
+          });
+          return;
+        }
+        
+        copyShareLink(shareUrl);
+      };
+      
+      // Copy the share link to the clipboard
+      const copyShareLink = (shareUrl) => {
         // iOS-compatible clipboard handling
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(shareUrl).then(() => {
