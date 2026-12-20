@@ -23,6 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="theme-color" content="#0056b3">
+  <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Sharewise">
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
@@ -30,35 +31,70 @@
 
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style>
-    body { background: #f4f6f9; }
-    .site-header { background: #0056b3; color: #fff; }
+    :root {
+      color-scheme: light dark;
+      --page: #f4f6f9;
+      --surface: #fff;
+      --surface-alt: #f8f9fa;
+      --text: #212529;
+      --muted: #545b62;
+      --border: #ced4da;
+      --brand: #0056b3;
+      --accent: #0056b3;
+      --good: #1a6e2e;
+      --bad: #bd2130;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #121619;
+        --surface: #1c2125;
+        --surface-alt: #262c31;
+        --text: #e9ecef;
+        --muted: #adb5bd;
+        --border: #495057;
+        --accent: #7db8ff;
+        --good: #6fd58a;
+        --bad: #ff959e;
+      }
+      /* A light arrow for the "Paid by" list */
+      .custom-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23e9ecef' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e"); }
+    }
+    body { background: var(--page); color: var(--text); }
+    .table, .form-control, .form-control:focus, .custom-select, .custom-select:focus, .list-group-item { color: var(--text); }
+    .form-control, .form-control:focus, .custom-select, .custom-select:focus, .list-group-item { background-color: var(--surface); }
+    .form-control, .custom-select, .list-group-item, .table th, .table td, .table thead th { border-color: var(--border); }
+    .form-control:focus, .custom-select:focus { border-color: var(--accent); }
+    .form-control::placeholder { color: var(--muted); }
+    .table-light, .table-light > th, .table-light > td { background-color: var(--surface-alt); }
+    .border-top { border-color: var(--border) !important; }
+    .site-header { background: var(--brand); color: #fff; }
     .site-header a { color: #fff; display: inline-block; padding: .5rem .75rem; }
     .site-header h1 { font-size: calc(1.4rem + 1.4vw); }
-    .panel { background: #fff; border: 1px solid #dee2e6; border-radius: .5rem; padding: 1.25rem; margin-bottom: 1.5rem; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: .5rem; padding: 1.25rem; margin-bottom: 1.5rem; }
     .icon { width: 1em; height: 1em; vertical-align: -.125em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     #userList li, #balances li, #userOwesList li { overflow-wrap: anywhere; }
     #userList li > span { flex-shrink: 0; margin-left: .5rem; }
     #expenseList td:last-child { white-space: nowrap; }
     /* Darker than the Bootstrap defaults so text is easy to read (WCAG AA contrast) */
-    .text-muted { color: #545b62 !important; }
-    .text-success { color: #1a6e2e !important; }
-    .text-danger { color: #bd2130 !important; }
-    .btn-primary { background-color: #0056b3; border-color: #0056b3; }
-    .btn-outline-primary { color: #0056b3; border-color: #0056b3; }
-    .btn-outline-primary:hover { background-color: #0056b3; border-color: #0056b3; }
+    .text-muted { color: var(--muted) !important; }
+    .text-success { color: var(--good) !important; }
+    .text-danger { color: var(--bad) !important; }
+    .btn-primary { background-color: var(--brand); border-color: var(--brand); }
+    .btn-outline-primary { color: var(--accent); border-color: var(--accent); }
+    .btn-outline-primary:hover { background-color: var(--brand); border-color: var(--brand); }
     .btn-success { background-color: #1a6e2e; border-color: #1a6e2e; }
     .btn-danger { background-color: #bd2130; border-color: #bd2130; }
     .check-row { display: flex; align-items: center; margin: 0; padding: .5rem .75rem; cursor: pointer; overflow-wrap: anywhere; }
-    .check-row input { flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-right: .75rem; accent-color: #0056b3; }
+    .check-row input { flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-right: .75rem; accent-color: var(--accent); }
     .check-row[hidden] { display: none; }
-    .check-list { border: 1px solid #ced4da; border-radius: .25rem; max-height: 17rem; overflow-y: auto; }
-    .check-all { border-bottom: 1px solid #ced4da; font-weight: 700; }
-    dialog { width: min(30rem, calc(100vw - 2rem)); padding: 1.25rem; border: 0; border-radius: .5rem; box-shadow: 0 .5rem 2rem rgba(0, 0, 0, .3); overflow-wrap: anywhere; }
+    .check-list { border: 1px solid var(--border); border-radius: .25rem; max-height: 17rem; overflow-y: auto; }
+    .check-all { border-bottom: 1px solid var(--border); font-weight: 700; }
+    dialog { width: min(30rem, calc(100vw - 2rem)); padding: 1.25rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface); color: var(--text); box-shadow: 0 .5rem 2rem rgba(0, 0, 0, .3); overflow-wrap: anywhere; }
     dialog:not([open]) { display: none; }
     dialog:modal { overscroll-behavior: contain; }
     dialog::backdrop { background: rgba(0, 0, 0, .5); overflow: hidden; overscroll-behavior: contain; }
     .dialog-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
-    #message.show { position: fixed; z-index: 10; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 1rem; width: max-content; max-width: calc(100vw - 2rem); padding: .75rem 1rem; border-radius: .5rem; background: #212529; color: #fff; box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .3); }
+    #message.show { position: fixed; z-index: 10; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 1rem; width: max-content; max-width: calc(100vw - 2rem); padding: .75rem 1rem; border: 1px solid #6c757d; border-radius: .5rem; background: #212529; color: #fff; box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .3); }
     #closeMessage { flex-shrink: 0; }
     #addExpenseForm { scroll-margin-top: 100px; }
     @media (pointer: coarse) { .btn-sm { min-width: 44px; min-height: 44px; } }
@@ -283,6 +319,10 @@
       // Names and descriptions can come from shared links or files, so show them as plain text, never as HTML
       const escapeHtml = value => String(value).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
 
+      // Show amounts the Indian way, such as ₹1,20,000.00
+      const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
+      const formatMoney = amount => rupees.format(amount);
+
       // === MESSAGES AND DIALOGS ===
 
       const byId = id => document.getElementById(id);
@@ -427,7 +467,7 @@
         byId('expenseList').innerHTML = expenses.map((expense, index) => `
             <tr data-index='${index}'>
               <td>${escapeHtml(expense.description)}</td>
-              <td>₹${expense.amount.toFixed(2)}</td>
+              <td>${formatMoney(expense.amount)}</td>
               <td>${escapeHtml(expense.paidBy)}</td>
               <td>${escapeHtml(expense.splitAmong.join(', '))}</td>
               <td>
@@ -442,7 +482,7 @@
           `).join('');
 
         const expenseTotal = expenses.reduce((sum, expense) => sum + Number(expense.amount || 0), 0);
-        byId('expenseTotal').textContent = `₹${expenseTotal.toFixed(2)}`;
+        byId('expenseTotal').textContent = formatMoney(expenseTotal);
 
         const balances = {};
         users.forEach(user => {
@@ -461,7 +501,7 @@
 
         byId('balances').innerHTML = Object.entries(balances).map(([user, balance]) => {
           const balanceClass = balance > 0 ? 'text-success' : balance < 0 ? 'text-danger' : 'text-muted';
-          const balanceText = balance > 0 ? `gets back ₹${balance.toFixed(2)}` : balance < 0 ? `owes ₹${Math.abs(balance).toFixed(2)}` : 'settled up';
+          const balanceText = balance > 0 ? `gets back ${formatMoney(balance)}` : balance < 0 ? `owes ${formatMoney(Math.abs(balance))}` : 'settled up';
           return `<li class='list-group-item d-flex justify-content-between'><span>${escapeHtml(user)}</span><span class='${balanceClass} font-weight-bold'>${balanceText}</span></li>`;
         }).join('');
 
@@ -493,7 +533,7 @@
         }
 
         byId('userOwesList').innerHTML = settlements.map(settlement =>
-          `<li class='list-group-item'><strong>${escapeHtml(settlement.from)}</strong> owes <strong>${escapeHtml(settlement.to)}</strong>: <span class='text-success'>₹${settlement.amount.toFixed(2)}</span></li>`
+          `<li class='list-group-item'><strong>${escapeHtml(settlement.from)}</strong> owes <strong>${escapeHtml(settlement.to)}</strong>: <span class='text-success'>${formatMoney(settlement.amount)}</span></li>`
         ).join('');
 
         populateDropdowns();
@@ -871,7 +911,7 @@
         const expense = expenses[index];
         const confirmed = await ask({
           title: 'Delete this expense?',
-          text: `${expense.description}, ₹${expense.amount.toFixed(2)}, paid by ${expense.paidBy}`,
+          text: `${expense.description}, ${formatMoney(expense.amount)}, paid by ${expense.paidBy}`,
           okText: 'Delete Expense',
           danger: true
         });

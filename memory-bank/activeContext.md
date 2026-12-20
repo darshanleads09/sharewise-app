@@ -2,7 +2,7 @@
 _Volatile. Overwrite each session; keep under ~60 lines. Last updated: 2026-12-20_
 
 ## Current focus
-- Modernization in steps. Step 1 (bug fixes, CDN integrity checks) and the SEO update are live and checked.
+- Modernization plan (steps 1 to 4) is complete. Real iPhone check of share links is still pending.
 
 ## Recent changes
 - `index.html`: added a `<tfoot>` Total row (`#expenseTotal`), recalculated in `updateUI()`. Browser-tested in headless Edge (add, edit, delete, reload, import).
@@ -18,7 +18,7 @@ _Volatile. Overwrite each session; keep under ~60 lines. Last updated: 2026-12-2
 - Step 2 done: "Split among" is checkboxes with Select all; `ask()` (one `<dialog>`) replaces confirm/prompt, `showMessage()` replaces alert, `showFieldError()` shows form errors.
 
 ## Next steps
-- Step 3 done: jQuery removed. Step 4: dark mode and Indian number format. Keep Bootstrap 4.
+- Step 3 done: jQuery removed. Step 4 done: dark mode (follows the device) and Indian number format. Keep Bootstrap 4.
 1. Test share links on a real iPhone (WhatsApp, Messages).
 2. Confirm build, test, lint, and local-run commands with the maintainer.
 

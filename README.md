@@ -13,7 +13,8 @@ Sharewise is a free web app for splitting bills with friends, roommates and trav
 - **See who owes whom**, with debts combined so fewer payments are needed
 - **Share by link or code**; on phones, the link opens the share sheet
 - **Export and import** your expenses as a file
-- **Works on phones and computers**, with amounts in Indian rupees (₹)
+- **Works on phones and computers**, with amounts in Indian rupees (₹1,20,000.00)
+- **Dark mode** that follows your device setting
 
 ## How to split bills with Sharewise
 
