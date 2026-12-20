@@ -201,6 +201,9 @@
         localStorage.setItem('sharewise_expenses', JSON.stringify(expenses));
       };
 
+      // Names and descriptions can come from shared links or files, so show them as plain text, never as HTML
+      const escapeHtml = value => String(value).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
+
       const updateUI = () => {
         $("#userList").empty();
         $("#expenseList").empty();
@@ -210,7 +213,7 @@
         users.forEach((user, index) => {
           $("#userList").append(`
             <li class='list-group-item d-flex justify-content-between align-items-center'>
-              ${user}
+              ${escapeHtml(user)}
               <span>
                 <button class='btn btn-sm btn-primary edit-user' data-index='${index}'>
                   <i class='fas fa-edit'></i>
@@ -226,10 +229,10 @@
         expenses.forEach((expense, index) => {
           $("#expenseList").append(`
             <tr data-index='${index}'>
-              <td>${expense.description}</td>
+              <td>${escapeHtml(expense.description)}</td>
               <td>₹${expense.amount.toFixed(2)}</td>
-              <td>${expense.paidBy}</td>
-              <td>${expense.splitAmong.join(', ')}</td>
+              <td>${escapeHtml(expense.paidBy)}</td>
+              <td>${escapeHtml(expense.splitAmong.join(', '))}</td>
               <td>
                 <button class='btn btn-sm btn-primary edit-expense'>
                   <i class='fas fa-edit'></i>
@@ -263,7 +266,7 @@
         Object.entries(balances).forEach(([user, balance]) => {
           const balanceClass = balance > 0 ? 'text-success' : balance < 0 ? 'text-danger' : 'text-muted';
           const balanceText = balance > 0 ? `gets back ₹${balance.toFixed(2)}` : balance < 0 ? `owes ₹${Math.abs(balance).toFixed(2)}` : 'settled up';
-          $("#balances").append(`<li class='list-group-item d-flex justify-content-between'><span>${user}</span><span class='${balanceClass} font-weight-bold'>${balanceText}</span></li>`);
+          $("#balances").append(`<li class='list-group-item d-flex justify-content-between'><span>${escapeHtml(user)}</span><span class='${balanceClass} font-weight-bold'>${balanceText}</span></li>`);
         });
 
         // Create optimized settlements using a greedy algorithm
@@ -294,7 +297,7 @@
         }
 
         settlements.forEach(settlement => {
-          $("#userOwesList").append(`<li class='list-group-item'><strong>${settlement.from}</strong> owes <strong>${settlement.to}</strong>: <span class='text-success'>₹${settlement.amount.toFixed(2)}</span></li>`);
+          $("#userOwesList").append(`<li class='list-group-item'><strong>${escapeHtml(settlement.from)}</strong> owes <strong>${escapeHtml(settlement.to)}</strong>: <span class='text-success'>₹${settlement.amount.toFixed(2)}</span></li>`);
         });
 
         populateDropdowns();
@@ -705,8 +708,8 @@
         $("#expenseSplitAmong").empty();
         
         users.forEach(user => {
-          $("#expensePaidBy").append(`<option value='${user}'>${user}</option>`);
-          $("#expenseSplitAmong").append(`<option value='${user}'>${user}</option>`);
+          $("#expensePaidBy").append(`<option value='${escapeHtml(user)}'>${escapeHtml(user)}</option>`);
+          $("#expenseSplitAmong").append(`<option value='${escapeHtml(user)}'>${escapeHtml(user)}</option>`);
         });
         
         // Restore selections if still valid
