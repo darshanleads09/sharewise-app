@@ -225,7 +225,7 @@
           <p class="small text-muted">What each person gets back or owes</p>
           <ul id="balances" class="list-group"></ul>
 
-          <h2 class="h4 mt-4">Who Owes Whom</h2>
+          <h2 class="h4 mt-4" id="owes">Who Owes Whom</h2>
           <p class="small text-muted">The payments that settle all debts</p>
           <ul id="userOwesList" class="list-group"></ul>
         </section>
@@ -233,7 +233,10 @@
         <section class="panel">
           <h2 class="h4">Share & Import Expenses</h2>
           <p class="small text-muted">Send your expenses to others, or load expenses you received</p>
-          <button type="button" id="shareButton" class="btn btn-primary btn-block">
+          <button type="button" id="summaryButton" class="btn btn-primary btn-block">
+            <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Send Who Owes Whom
+          </button>
+          <button type="button" id="shareButton" class="btn btn-outline-primary btn-block">
             <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Share via Link
           </button>
           <button type="button" id="copyCodeButton" class="btn btn-outline-primary btn-block">
@@ -248,6 +251,7 @@
           <button type="button" id="importButton" class="btn btn-outline-primary btn-block">
             <svg class="icon" aria-hidden="true"><use href="#i-in"/></svg> Import from File
           </button>
+          <button type="button" id="newGroupButton" class="btn btn-outline-primary btn-block" hidden>Start New Group</button>
           <input type="file" id="fileInput" accept=".json" aria-label="Expense file to import" style="display: none;">
         </section>
       </div>
@@ -446,6 +450,9 @@
         setEditingExpense(null);
       };
 
+      // The payments shown under "Who Owes Whom", also used in the summary people send
+      let settlements = [];
+
       const updateUI = () => {
         // Stop editing if the expense was deleted or replaced by imported data
         if (editingExpense && !expenses.includes(editingExpense)) resetExpenseForm();
@@ -506,7 +513,7 @@
         }).join('');
 
         // Create optimized settlements using a greedy algorithm
-        const settlements = [];
+        settlements = [];
         const balancesCopy = { ...balances };
         
         // Get people who owe and who are owed
@@ -536,6 +543,7 @@
           `<li class='list-group-item'><strong>${escapeHtml(settlement.from)}</strong> owes <strong>${escapeHtml(settlement.to)}</strong>: <span class='text-success'>${formatMoney(settlement.amount)}</span></li>`
         ).join('');
 
+        byId('newGroupButton').hidden = users.length === 0 && expenses.length === 0;
         populateDropdowns();
       };
 
@@ -632,17 +640,43 @@
           return;
         }
         
-        // On phones and tablets, open the share sheet so the link is sent as a real, tappable URL
-        if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
-          navigator.share({ title: 'Sharewise expenses', url: shareUrl }).catch((err) => {
-            if (err.name === 'AbortError') return; // User closed the share sheet
-            console.error('Share error:', err);
-            copyText(shareUrl, 'Share link');
-          });
+        shareOrCopy({ title: 'Sharewise expenses', url: shareUrl }, 'Share link');
+      };
+      
+      // Send the result as a readable message, with a link to the details
+      const sendSummary = () => {
+        if (users.length === 0 || expenses.length === 0) {
+          showMessage('Add at least one user and one expense before sharing.');
           return;
         }
         
-        copyText(shareUrl, 'Share link');
+        const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+        const payments = settlements.map(({ from, to, amount }) => `• ${from} owes ${to} ${formatMoney(amount)}`);
+        const appUrl = window.location.origin + window.location.pathname;
+        const dataUrl = `${appUrl}#${encodeData()}`;
+        const hasDetails = dataUrl.length <= 2000;
+        const text = [
+          `Who owes whom (total spent: ${formatMoney(total)})`,
+          ...(payments.length ? payments : ['Everyone is settled up.']),
+          '',
+          hasDetails ? 'See every expense, or split your own bills:' : 'Worked out with Sharewise, a free bill splitter:'
+        ].join('\n');
+        shareOrCopy({ title: 'Who owes whom', text, url: hasDetails ? dataUrl : appUrl }, 'Summary');
+      };
+      
+      // On phones and tablets, open the share sheet so the link is sent as a real, tappable URL.
+      // Elsewhere, copy the same content.
+      const shareOrCopy = (content, name) => {
+        const plainText = [content.text, content.url].filter(Boolean).join('\n');
+        if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+          navigator.share(content).catch((err) => {
+            if (err.name === 'AbortError') return; // User closed the share sheet
+            console.error('Share error:', err);
+            copyText(plainText, name);
+          });
+          return;
+        }
+        copyText(plainText, name);
       };
       
       // Copy text to the clipboard. If the browser refuses, show the text so it can be copied by hand.
@@ -680,19 +714,22 @@
       
       // Ask before replacing the current data with shared or imported data
       const offerData = async (data, title) => {
-        const size = `It contains ${plural(data.users.length, 'user')} and ${plural(data.expenses.length, 'expense')}.`;
-        const accepted = await ask({
-          title,
-          text: users.length > 0 ? `${size} This will replace your current data.` : size,
-          okText: users.length > 0 ? 'Replace My Data' : 'Load Data',
-          danger: users.length > 0
-        });
-        if (!accepted) return;
+        // With nothing to lose, show the data straight away
+        if (users.length > 0 || expenses.length > 0) {
+          const accepted = await ask({
+            title,
+            text: `It contains ${plural(data.users.length, 'user')} and ${plural(data.expenses.length, 'expense')}. This will replace your current data.`,
+            okText: 'Replace My Data',
+            danger: true
+          });
+          if (!accepted) return false;
+        }
         users.splice(0, users.length, ...data.users);
         expenses.splice(0, expenses.length, ...data.expenses);
         saveToLocalStorage();
         updateUI();
-        showMessage('Data loaded successfully.');
+        showMessage('Data loaded successfully. This is your own copy.');
+        return true;
       };
       
       // Import share code
@@ -758,7 +795,8 @@
           showMessage('Invalid share link. Check that you opened the whole link.');
           return;
         }
-        await offerData(data, 'Load shared expenses?');
+        const loaded = await offerData(data, 'Load shared expenses?');
+        if (loaded) byId('owes').scrollIntoView(); // What people open a shared link to see
         // Remove the data from the address so a reload does not ask again
         window.history.replaceState({}, document.title, window.location.pathname);
       };
@@ -922,6 +960,22 @@
       });
 
       // Share button handlers
+      byId('summaryButton').addEventListener('click', sendSummary);
+      byId('newGroupButton').addEventListener('click', async () => {
+        const confirmed = await ask({
+          title: 'Start a new group?',
+          text: 'This deletes all users and expenses on this device. Use Export to File first if you need them.',
+          okText: 'Delete and Start New',
+          danger: true
+        });
+        if (!confirmed) return;
+        users.length = 0;
+        expenses.length = 0;
+        resetExpenseForm();
+        saveToLocalStorage();
+        updateUI();
+        byId('userName').focus();
+      });
       byId('shareButton').addEventListener('click', generateShareLink);
       byId('copyCodeButton').addEventListener('click', copyShareCode);
       byId('importCodeButton').addEventListener('click', importShareCode);
@@ -930,8 +984,8 @@
       byId('fileInput').addEventListener('change', importFromFile);
 
       // Load shared data on page load
-      loadSharedData();
       updateUI();
+      loadSharedData();
 
       // Also load a share link opened in a tab that already shows the app
       window.addEventListener('hashchange', loadSharedData);
