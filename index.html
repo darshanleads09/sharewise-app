@@ -3,192 +3,238 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sharewise App - Free online expense splitter and bill tracker. Easily split bills, track shared expenses, and calculate who owes whom. Perfect for roommates, friends, and group trips.">
-  <meta name="keywords" content="expense splitter, bill splitter, split bills, expense tracker, shared expenses, roommate bills, group expenses, cost splitter, who owes whom">
+  <title>Free Bill Splitter & Group Expense Calculator | Sharewise</title>
+  <meta name="description" content="Split bills with friends, roommates and travel groups for free. Add shared expenses, see who owes whom and share the result by link. No sign-up needed.">
   <meta name="author" content="Sharewise">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  
-  <!-- Open Graph Tags for Social Sharing -->
-  <meta property="og:title" content="Sharewise App - Free Expense Splitter & Bill Tracker">
-  <meta property="og:description" content="Split bills effortlessly with Sharewise. Track shared expenses with friends, roommates, and family. See who owes whom and settle up easily.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://darshanleads09.github.io/sharewise-app/">
-  <meta property="og:site_name" content="Sharewise App">
-  
-  <!-- Twitter Card Tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sharewise App - Free Expense Splitter">
-  <meta name="twitter:description" content="Easily split bills and track shared expenses with friends and roommates.">
-  
-  <!-- Canonical URL -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://darshanleads09.github.io/sharewise-app/">
-  
-  <!-- Additional SEO Meta Tags -->
-  <meta name="theme-color" content="#007bff">
+  <meta name="google-site-verification" content="google1b84e3765a3bbb6d">
+
+  <!-- Link previews (WhatsApp, Facebook, LinkedIn, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sharewise">
+  <meta property="og:title" content="Sharewise: Free Bill Splitter & Group Expense Calculator">
+  <meta property="og:description" content="Add shared expenses, see who owes whom and settle up. Free, with no sign-up.">
+  <meta property="og:url" content="https://darshanleads09.github.io/sharewise-app/">
+  <meta property="og:image" content="https://darshanleads09.github.io/sharewise-app/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sharewise, a free bill splitter that shows who owes whom">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#0056b3">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  
-  <title>Sharewise App - Free Online Expense Splitter & Bill Tracker</title>
+  <meta name="apple-mobile-web-app-title" content="Sharewise">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  
-  <!-- Google Site Verification -->
-  <meta name="google-site-verification" content="google1b84e3765a3bbb6d" />
-  
-  <!-- Google Tag Manager (GTM) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', {
-      'anonymize_ip': true,
-      'allow_google_signals': true,
-      'allow_ad_personalization_signals': true
-    });
-  </script>
-  
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  
-  <!-- Schema.org Structured Data -->
+  <style>
+    body { background: #f4f6f9; }
+    .site-header { background: #0056b3; color: #fff; }
+    .site-header a { color: #fff; display: inline-block; padding: .5rem .75rem; }
+    .site-header h1 { font-size: calc(1.4rem + 1.4vw); }
+    .panel { background: #fff; border: 1px solid #dee2e6; border-radius: .5rem; padding: 1.25rem; margin-bottom: 1.5rem; }
+    .icon { width: 1em; height: 1em; vertical-align: -.125em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #userList li, #balances li, #userOwesList li { overflow-wrap: anywhere; }
+    #userList li > span { flex-shrink: 0; margin-left: .5rem; }
+    #expenseList td:last-child { white-space: nowrap; }
+    /* Darker than the Bootstrap defaults so text is easy to read (WCAG AA contrast) */
+    .text-muted { color: #545b62 !important; }
+    .text-success { color: #1a6e2e !important; }
+    .text-danger { color: #bd2130 !important; }
+    .btn-primary { background-color: #0056b3; border-color: #0056b3; }
+    .btn-outline-primary { color: #0056b3; border-color: #0056b3; }
+    .btn-outline-primary:hover { background-color: #0056b3; border-color: #0056b3; }
+    .btn-success { background-color: #1a6e2e; border-color: #1a6e2e; }
+    .btn-danger { background-color: #bd2130; border-color: #bd2130; }
+    @media (pointer: coarse) { .btn-sm { min-width: 44px; min-height: 44px; } }
+    @media (max-width: 575px) { .panel { padding: 1rem; } .table td, .table th { padding: .5rem; } }
+  </style>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Sharewise App",
-    "description": "Free online expense splitter and bill tracker for splitting costs with friends and roommates",
+    "name": "Sharewise",
+    "description": "Free bill splitter and group expense calculator for friends, roommates and travel groups.",
     "url": "https://darshanleads09.github.io/sharewise-app/",
+    "image": "https://darshanleads09.github.io/sharewise-app/images/og-image.png",
     "applicationCategory": "FinanceApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "creator": {
-      "@type": "Organization",
-      "name": "Sharewise"
-    },
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "creator": { "@type": "Organization", "name": "Sharewise" },
     "featureList": [
-      "Split bills with multiple people",
-      "Track shared expenses",
+      "Split bills equally between the people you choose",
+      "Track shared expenses and the total spent",
       "Calculate who owes whom",
-      "Export and import expense data",
-      "Share expense data via link or file"
+      "Share expenses by link or code",
+      "Export and import expenses as a file"
     ]
   }
   </script>
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  
-  <div class="container mt-5">
-    <h1 class="text-center mb-4">Sharewise App - Free Expense Splitter & Bill Tracker</h1>
-    <p class="text-center text-muted mb-4">Easily split bills, track shared expenses, and see who owes whom - perfect for roommates, friends, and group trips</p>
-    
+  <!-- Icons, used with <use href="#i-..."> -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></symbol>
+  </svg>
+
+  <!-- Keep in-page link targets to 10 characters or fewer: longer ones are read as share codes -->
+  <header class="site-header text-center py-4 mb-4">
+    <div class="container">
+      <h1>Sharewise: Free Bill Splitter & Group Expense Calculator</h1>
+      <p class="mb-2">Add shared expenses, see who owes whom and settle up with friends, roommates or your travel group. No sign-up needed.</p>
+      <nav aria-label="Page">
+        <a href="#how">How it works</a>
+        <a href="#faq">Questions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
     <div class="row">
       <div class="col-md-4">
-        <h2 class="h4">Add User</h2>
-        <p class="small text-muted">Add people to track expenses with</p>
-        <form id="addUserForm">
-          <div class="mb-3">
-            <input type="text" id="userName" class="form-control" placeholder="Enter user name" required />
-          </div>
-          <button type="submit" class="btn btn-primary w-100">Add User</button>
-        </form>
-        <h2 class="h4 mt-4">Users List</h2>
-        <ul id="userList" class="list-group"></ul>
+        <section class="panel">
+          <h2 class="h4" id="userTitle">Add User</h2>
+          <form id="addUserForm" aria-labelledby="userTitle">
+            <div class="mb-3">
+              <label for="userName">Name</label>
+              <input type="text" id="userName" class="form-control" placeholder="e.g., Asha" autocomplete="off" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Add User</button>
+          </form>
+          <h2 class="h4 mt-4">Users List</h2>
+          <ul id="userList" class="list-group"></ul>
+        </section>
       </div>
 
       <div class="col-md-8">
-        <h2 class="h4">Add Expense</h2>
-        <p class="small text-muted">Record shared expenses and choose who to split them with</p>
-        <form id="addExpenseForm">
-          <div class="mb-3">
-            <label for="expenseDescription" class="form-label">Expense Description</label>
-            <input type="text" id="expenseDescription" class="form-control" placeholder="e.g., Dinner, groceries, rent" required />
+        <section class="panel">
+          <h2 class="h4" id="expTitle">Add Expense</h2>
+          <form id="addExpenseForm" aria-labelledby="expTitle">
+            <div class="mb-3">
+              <label for="expenseDescription">Expense Description</label>
+              <input type="text" id="expenseDescription" class="form-control" placeholder="e.g., Dinner, groceries, rent" autocomplete="off" required>
+            </div>
+            <div class="mb-3">
+              <label for="expenseAmount">Amount (₹)</label>
+              <input type="number" id="expenseAmount" class="form-control" placeholder="0.00" step="0.01" inputmode="decimal" required>
+            </div>
+            <div class="mb-3">
+              <label for="expensePaidBy">Paid by</label>
+              <select id="expensePaidBy" class="custom-select" required>
+                <option value="" disabled selected>Paid by</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="expenseSplitAmong">Split among</label>
+              <p class="small text-muted mb-1" id="splitHint">On a computer, hold Ctrl or Cmd to choose several people. On a phone, tap each name.</p>
+              <select id="expenseSplitAmong" class="form-control" multiple required size="5" aria-describedby="splitHint">
+                <option value="" disabled>-- Select users to split --</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Add Expense</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2 class="h4">Expenses</h2>
+          <div class="table-responsive">
+            <table class="table">
+              <caption class="sr-only">Shared expenses and their total</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Description</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Paid By</th>
+                  <th scope="col">Split Among</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="expenseList"></tbody>
+              <tfoot>
+                <tr class="table-light font-weight-bold">
+                  <th scope="row">Total</th>
+                  <td id="expenseTotal">₹0.00</td>
+                  <td colspan="3"></td>
+                </tr>
+              </tfoot>
+            </table>
           </div>
-          <div class="mb-3">
-            <label for="expenseAmount" class="form-label">Amount</label>
-            <input type="number" id="expenseAmount" class="form-control" placeholder="0.00" step="0.01" required />
-          </div>
-          <div class="mb-3">
-            <label for="expensePaidBy" class="form-label">Paid by</label>
-            <select id="expensePaidBy" class="form-select" required>
-              <option value="" disabled selected>Paid by</option>
-            </select>
-          </div>
-          <div class="mb-3">
-            <label for="expenseSplitAmong" class="form-label">Split among (hold Ctrl/Cmd to select multiple)</label>
-            <select id="expenseSplitAmong" class="form-control" multiple required size="5">
-              <option value="" disabled>-- Select users to split --</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-success w-100">Add Expense</button>
-        </form>
-        
-        <h2 class="h4 mt-4">Expenses</h2>
-        <div class="table-responsive">
-          <table class="table">
-            <thead>
-              <tr>
-                <th>Description</th>
-                <th>Amount</th>
-                <th>Paid By</th>
-                <th>Split Among</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="expenseList"></tbody>
-            <tfoot>
-              <tr class="table-light font-weight-bold">
-                <td>Total</td>
-                <td id="expenseTotal">₹0.00</td>
-                <td colspan="3"></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        
-        <h2 class="h4 mt-4">Current Balances</h2>
-        <p class="small text-muted">How much each person has paid or owes</p>
-        <ul id="balances" class="list-group"></ul>
-        
-        <h2 class="h4 mt-4">Settlement Summary - Who Owes Whom</h2>
-        <p class="small text-muted">Optimized transactions to settle all debts</p>
-        <ul id="userOwesList" class="list-group"></ul>
-        
-        <h2 class="h4 mt-4">Share & Import Expenses</h2>
-        <p class="small text-muted">Share your expense data with others or import shared data</p>
-        <div class="btn-group-vertical w-100" role="group">
-          <button id="shareButton" class="btn btn-primary mb-2">
-            <i class="fas fa-share-alt"></i> Share via Link
+
+          <h2 class="h4 mt-4">Current Balances</h2>
+          <p class="small text-muted">What each person gets back or owes</p>
+          <ul id="balances" class="list-group"></ul>
+
+          <h2 class="h4 mt-4">Who Owes Whom</h2>
+          <p class="small text-muted">The payments that settle all debts</p>
+          <ul id="userOwesList" class="list-group"></ul>
+        </section>
+
+        <section class="panel">
+          <h2 class="h4">Share & Import Expenses</h2>
+          <p class="small text-muted">Send your expenses to others, or load expenses you received</p>
+          <button type="button" id="shareButton" class="btn btn-primary btn-block">
+            <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Share via Link
           </button>
-          <button id="copyCodeButton" class="btn btn-info mb-2">
-            <i class="fas fa-copy"></i> Copy Share Code
+          <button type="button" id="copyCodeButton" class="btn btn-outline-primary btn-block">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy Share Code
           </button>
-          <button id="importCodeButton" class="btn btn-warning mb-2">
-            <i class="fas fa-download"></i> Import Share Code
+          <button type="button" id="importCodeButton" class="btn btn-outline-primary btn-block">
+            <svg class="icon" aria-hidden="true"><use href="#i-in"/></svg> Import Share Code
           </button>
-          <button id="exportButton" class="btn btn-success mb-2">
-            <i class="fas fa-file-export"></i> Export to File
+          <button type="button" id="exportButton" class="btn btn-outline-primary btn-block">
+            <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg> Export to File
           </button>
-          <button id="importButton" class="btn btn-secondary mb-2">
-            <i class="fas fa-file-import"></i> Import from File
+          <button type="button" id="importButton" class="btn btn-outline-primary btn-block">
+            <svg class="icon" aria-hidden="true"><use href="#i-in"/></svg> Import from File
           </button>
-          <input type="file" id="fileInput" accept=".json" style="display: none;" />
-        </div>
+          <input type="file" id="fileInput" accept=".json" aria-label="Expense file to import" style="display: none;">
+        </section>
       </div>
     </div>
-  </div>
 
-  <footer class="text-center mt-5 py-4 border-top">
-    <p class="text-muted small">Sharewise App - Free expense splitter and bill tracker for roommates, friends, and group trips.<br>This app is independently developed and is not affiliated with or endorsed by any expense tracking company. All rights reserved by the respective owners.</p>
+    <section class="panel" id="how">
+      <h2 class="h4">How to split bills with Sharewise</h2>
+      <ol class="mb-0">
+        <li><strong>Add everyone</strong> who shares the costs, such as roommates, friends or people on a trip.</li>
+        <li><strong>Add each expense</strong> with the amount, who paid and who it is split among.</li>
+        <li><strong>Check who owes whom.</strong> Sharewise works out each balance and the payments that settle it.</li>
+        <li><strong>Share the result</strong> by link, code or file so everyone can see it.</li>
+      </ol>
+    </section>
+
+    <section class="panel" id="faq">
+      <h2 class="h4">Questions about splitting expenses</h2>
+      <h3 class="h6 mt-3">Is Sharewise free?</h3>
+      <p>Yes. It is free to use and you do not need an account.</p>
+      <h3 class="h6">How does it work out who owes whom?</h3>
+      <p>Each expense is split equally between the people you choose. Sharewise compares what each person paid with their share, then matches those who owe with those who are owed, so fewer payments are needed.</p>
+      <h3 class="h6">Where are my expenses stored?</h3>
+      <p>In your own browser, on your device. They are not uploaded to a Sharewise server. Clearing your browser data deletes them, so use Export to File to keep a backup.</p>
+      <h3 class="h6">Who can see a link I share?</h3>
+      <p>Anyone who has it. The link itself contains the names and expenses, so send it only to people you trust. It is a copy, so later changes need a new link.</p>
+      <h3 class="h6">Can I use it for a group trip or a shared flat?</h3>
+      <p class="mb-0">Yes. It suits trips, rent and utilities, dinners and events: any cost that a group splits equally. Amounts are shown in Indian rupees (₹).</p>
+    </section>
+  </main>
+
+  <footer class="text-center py-4 border-top">
+    <div class="container">
+      <p class="text-muted small mb-0">Sharewise is a free bill splitter for roommates, friends and group trips. It is independently developed and is not affiliated with or endorsed by any expense tracking company.</p>
+    </div>
   </footer>
 
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
     $(document).ready(() => {
       // Load data from localStorage if available
@@ -215,11 +261,11 @@
             <li class='list-group-item d-flex justify-content-between align-items-center'>
               ${escapeHtml(user)}
               <span>
-                <button class='btn btn-sm btn-primary edit-user' data-index='${index}'>
-                  <i class='fas fa-edit'></i>
+                <button class='btn btn-sm btn-primary edit-user' data-index='${index}' aria-label='Edit ${escapeHtml(user)}'>
+                  <svg class='icon' aria-hidden='true'><use href='#i-edit'/></svg>
                 </button>
-                <button class='btn btn-sm btn-danger delete-user' data-index='${index}'>
-                  <i class='fas fa-trash'></i>
+                <button class='btn btn-sm btn-danger delete-user' data-index='${index}' aria-label='Delete ${escapeHtml(user)}'>
+                  <svg class='icon' aria-hidden='true'><use href='#i-trash'/></svg>
                 </button>
               </span>
             </li>
@@ -234,11 +280,11 @@
               <td>${escapeHtml(expense.paidBy)}</td>
               <td>${escapeHtml(expense.splitAmong.join(', '))}</td>
               <td>
-                <button class='btn btn-sm btn-primary edit-expense'>
-                  <i class='fas fa-edit'></i>
+                <button class='btn btn-sm btn-primary edit-expense' aria-label='Edit ${escapeHtml(expense.description)}'>
+                  <svg class='icon' aria-hidden='true'><use href='#i-edit'/></svg>
                 </button>
-                <button class='btn btn-sm btn-danger delete-expense'>
-                  <i class='fas fa-trash'></i>
+                <button class='btn btn-sm btn-danger delete-expense' aria-label='Delete ${escapeHtml(expense.description)}'>
+                  <svg class='icon' aria-hidden='true'><use href='#i-trash'/></svg>
                 </button>
               </td>
             </tr>

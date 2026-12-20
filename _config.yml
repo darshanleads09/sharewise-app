@@ -1,5 +1,5 @@
-title: Sharewise App
-description: Free online expense splitter and bill tracker
+title: Sharewise
+description: Free bill splitter and group expense calculator
 url: https://darshanleads09.github.io
 baseurl: /sharewise-app
 author: Sharewise
@@ -9,3 +9,11 @@ plugins:
   - jekyll-feed
 markdown: kramdown
 theme: jekyll-theme-cayman
+
+# Keep internal notes and repository documents off the public site
+exclude:
+  - memory-bank
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - SEO_SETUP_GUIDE.md

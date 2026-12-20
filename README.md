@@ -1,66 +1,55 @@
-# Sharewise App - Free Expense Splitter & Bill Tracker
+# Sharewise: Free Bill Splitter & Group Expense Calculator
 
-**Sharewise** is a free, easy-to-use online tool for splitting bills and tracking shared expenses with friends, roommates, and family. Whether you're planning a group trip, sharing an apartment, or splitting dinner costs, Sharewise makes it simple to calculate who owes whom and settle up fairly.
+Sharewise is a free web app for splitting bills with friends, roommates and travel groups. Add shared expenses, see who owes whom and share the result by link. There is nothing to install and no account to create.
+
+**[Open Sharewise](https://darshanleads09.github.io/sharewise-app/)**
+
+[![Sharewise, a free bill splitter that shows who owes whom](images/og-image.png)](https://darshanleads09.github.io/sharewise-app/)
 
 ## Features
 
-- ✅ **Add Users** - Easily add names of friends, roommates, or family members
-- ✅ **Track Expenses** - Record who paid for what and who participated
-- ✅ **Auto Calculate** - Automatically calculate balances and who owes whom
-- ✅ **Optimized Settlements** - Get the minimum number of transactions needed to settle all debts
-- ✅ **Share Data** - Share expense data via shareable links or export to files
-- ✅ **Import/Export** - Save and restore your expense data anytime
-- ✅ **No Sign-up Required** - Completely free and no account needed
-- ✅ **Privacy Focused** - All data is stored locally on your device
+- **Split expenses** equally between the people you choose
+- **See the total** spent by the group
+- **See who owes whom**, with debts combined so fewer payments are needed
+- **Share by link or code**; on phones, the link opens the share sheet
+- **Export and import** your expenses as a file
+- **Works on phones and computers**, with amounts in Indian rupees (₹)
 
-## How to Use Sharewise
+## How to split bills with Sharewise
 
-1. **Add Users** - Enter the names of people you want to track expenses with
-2. **Add Expenses** - Record expenses with description, amount, who paid, and who to split among
-3. **View Balances** - See how much each person owes or is owed
-4. **Check Settlement** - View the optimized list of who needs to pay whom
-5. **Share or Export** - Share your expense data with others or export for backup
+1. **Add everyone** who shares the costs.
+2. **Add each expense** with a description, the amount, who paid and who it is split among.
+3. **Check the balances** to see who owes whom.
+4. **Share the result** by link, code or file.
 
-## Perfect For
+## When to use it
 
-- 🏠 **Roommates** - Split rent, utilities, and household expenses
-- 👯 **Friends** - Share costs for dinners, outings, and events
-- ✈️ **Group Trips** - Track expenses on vacations and group travel
-- 👨‍👩‍👧‍👦 **Family** - Manage shared family expenses
-- 🎉 **Events** - Organize costs for parties and celebrations
+- **Roommates:** rent, utilities and groceries
+- **Group trips:** hotels, taxis and meals
+- **Friends and family:** dinners, parties and events
 
-## Why Choose Sharewise?
+## Questions
 
-- **100% Free** - No hidden charges or premium features
-- **Easy to Use** - Simple and intuitive interface
-- **Secure** - Data stored locally, never sent to servers
-- **No Account** - Start using immediately without sign-up
-- **Share & Collaborate** - Share expense data with expense group members
-- **Works Offline** - Use anytime, anywhere without internet
+### Where are my expenses stored?
 
-## Key Benefits
+In your own browser, on your device. They are not uploaded to a Sharewise server. Clearing your browser data deletes them, so export a file if you want a backup.
 
-- Save time calculating who owes whom
-- Avoid conflicts over money
-- Keep track of shared expenses accurately
-- Settle debts with minimal transactions
-- Share expense reports with friends
+### Who can see a link I share?
 
-## Technologies Used
+Anyone who has it. The link itself contains the names and expenses, so send it only to people you trust. It is a copy, so later changes need a new link.
 
-- HTML5, CSS3, JavaScript
-- Bootstrap 4 for responsive design
-- jQuery for interactivity
-- No backend required - fully client-side
+### Does it work offline?
 
-## License
+Not reliably. The page needs an internet connection to load.
+
+## Run it locally
+
+There is no build step. Download or clone the repository and open `index.html` in a browser. You need an internet connection, because Bootstrap and jQuery load from a CDN.
+
+## Built with
+
+HTML, CSS, JavaScript, Bootstrap 4 and jQuery, hosted on GitHub Pages.
+
+## Disclaimer
 
 This app is independently developed and is not affiliated with or endorsed by any expense tracking company. All rights reserved by the respective owners.
-
-## Get Started
-
-Visit [Sharewise App](https://sharewise-app.github.io/) today and start splitting expenses the smart way!
-
----
-
-**Sharewise App** - Making expense splitting simple and fair for everyone.
