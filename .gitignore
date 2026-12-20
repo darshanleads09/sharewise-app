@@ -31,3 +31,5 @@ google-services.json
 
 # Android Profiling
 *.hprof
+# Per-developer session state
+memory-bank/.state/

@@ -143,6 +143,13 @@
               </tr>
             </thead>
             <tbody id="expenseList"></tbody>
+            <tfoot>
+              <tr class="table-light fw-bold">
+                <td>Total</td>
+                <td id="expenseTotal">₹0.00</td>
+                <td colspan="3"></td>
+              </tr>
+            </tfoot>
           </table>
         </div>
         
@@ -234,6 +241,9 @@
             </tr>
           `);
         });
+
+        const expenseTotal = expenses.reduce((sum, expense) => sum + Number(expense.amount || 0), 0);
+        $("#expenseTotal").text(`₹${expenseTotal.toFixed(2)}`);
 
         const balances = {};
         users.forEach(user => {

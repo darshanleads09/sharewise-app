@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .github/hooks/memory-session-start.js --format=codex",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .github/hooks/memory-stop-check.js --format=codex",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": [
+    "memory-bank/projectbrief.md",
+    "memory-bank/techContext.md",
+    "memory-bank/systemPatterns.md",
+    "memory-bank/activeContext.md",
+    "memory-bank/progress.md",
+    "memory-bank/tasks/_index.md",
+    "memory-bank/tasks/0000-template.md",
+    "memory-bank/decisions/0000-template.md",
+    ".github/copilot-instructions.md",
+    ".github/hooks/memory-bank.json",
+    ".github/hooks/memory-session-start.js",
+    ".github/hooks/memory-stop-check.js",
+    ".github/hooks/memory-lib.js",
+    ".github/hooks/memory-recall.js",
+    ".github/hooks/memory-precompact.js"
+  ],
+  "integrations": {
+    ".vscode/extensions.json": {
+      "before": null,
+      "after": "{\n  \"recommendations\": [\n    \"your-org.copilot-memory-bank\"\n  ]\n}\n"
+    },
+    ".gitignore": {
+      "before": "# Gradle files\r\n.gradle/\r\nbuild/\r\n\r\n# Local configuration file (sdk path, etc)\r\nlocal.properties\r\n\r\n# Log/OS Files\r\n*.log\r\n\r\n# Android Studio generated files and folders\r\ncaptures/\r\n.externalNativeBuild/\r\n.cxx/\r\n*.apk\r\noutput.json\r\n\r\n# IntelliJ\r\n*.iml\r\n.idea/\r\nmisc.xml\r\ndeploymentTargetDropDown.xml\r\nrender.experimental.xml\r\n\r\n# Keystore files\r\n*.jks\r\n*.keystore\r\n\r\n# Google Services (e.g. APIs or Firebase)\r\ngoogle-services.json\r\n\r\n# Android Profiling\r\n*.hprof\r\n",
+      "after": "# Gradle files\r\n.gradle/\r\nbuild/\r\n\r\n# Local configuration file (sdk path, etc)\r\nlocal.properties\r\n\r\n# Log/OS Files\r\n*.log\r\n\r\n# Android Studio generated files and folders\r\ncaptures/\r\n.externalNativeBuild/\r\n.cxx/\r\n*.apk\r\noutput.json\r\n\r\n# IntelliJ\r\n*.iml\r\n.idea/\r\nmisc.xml\r\ndeploymentTargetDropDown.xml\r\nrender.experimental.xml\r\n\r\n# Keystore files\r\n*.jks\r\n*.keystore\r\n\r\n# Google Services (e.g. APIs or Firebase)\r\ngoogle-services.json\r\n\r\n# Android Profiling\r\n*.hprof\r\n# Per-developer session state\nmemory-bank/.state/\n"
+    },
+    ".claude/settings.json": {
+      "before": null,
+      "after": "{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"node .github/hooks/memory-session-start.js --format=claude\",\n            \"timeout\": 20\n          }\n        ]\n      }\n    ],\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"node .github/hooks/memory-stop-check.js --format=claude\",\n            \"timeout\": 15\n          }\n        ]\n      }\n    ],\n    \"PreCompact\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"node .github/hooks/memory-precompact.js --format=claude\",\n            \"timeout\": 10\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+    },
+    "CLAUDE.md": {
+      "before": null,
+      "after": "<!-- memory-bank:start -->\n## Memory bank\nThis project keeps persistent agent memory in `memory-bank/`.\n- At the start of non-trivial work, read `memory-bank/activeContext.md` and `memory-bank/progress.md` unless a session-start hook already injected them.\n- Find related past work with `node .github/hooks/memory-recall.js \"<keywords>\" --top 3`; verify recalled claims against current code.\n- Before finishing work that changed files, update `activeContext.md` and `progress.md` (and a `tasks/` or `decisions/` record when substantial).\n- Never edit inside generated `mb:auto` blocks and never store secrets.\n<!-- memory-bank:end -->\n"
+    },
+    ".codex/hooks.json": {
+      "before": null,
+      "after": "{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"node .github/hooks/memory-session-start.js --format=codex\",\n            \"timeout\": 20\n          }\n        ]\n      }\n    ],\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"node .github/hooks/memory-stop-check.js --format=codex\",\n            \"timeout\": 15\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+    },
+    "AGENTS.md": {
+      "before": null,
+      "after": "<!-- memory-bank:start -->\n## Memory bank\nThis project keeps persistent agent memory in `memory-bank/`.\n- At the start of non-trivial work, read `memory-bank/activeContext.md` and `memory-bank/progress.md` unless a session-start hook already injected them.\n- Find related past work with `node .github/hooks/memory-recall.js \"<keywords>\" --top 3`; verify recalled claims against current code.\n- Before finishing work that changed files, update `activeContext.md` and `progress.md` (and a `tasks/` or `decisions/` record when substantial).\n- Never edit inside generated `mb:auto` blocks and never store secrets.\n<!-- memory-bank:end -->\n"
+    }
+  },
+  "ownsMemoryDir": true,
+  "fileHashes": {
+    ".github/hooks/memory-bank.json": "89e82b4ea1cc3604e707a5fb6beccd15ffe2df6172d69acd430eee42aad2f5b4",
+    ".github/hooks/memory-session-start.js": "00ff2ab8257b3f58c874b19991aafa13d8da65500bb1dae7de67f8dc5763f252",
+    ".github/hooks/memory-stop-check.js": "2b479f9c2241c079011a3aeeaf7f02b0aa19b2230a97a8ba1a1b94852079a4ab",
+    ".github/hooks/memory-lib.js": "b28fc043f023a2d63623b8d6f46b68df14263eb51b932c5fdf01cb885036bf97",
+    ".github/hooks/memory-recall.js": "5e7748aff94a6d1a4eb49f0e126d6400f6a7d9bc66e69f72a7c41a2a84d33227",
+    ".github/hooks/memory-precompact.js": "5ba0d600b5faef6fe27be4a5463498adf1267e561140eb86a1dfe6315c30f362",
+    ".github/copilot-instructions.md": "4c00a47c97f77356f954c76feeac9391761471d1fd053d5512bf10061e8fe249"
+  },
+  "extensionVersion": "0.11.0"
+}

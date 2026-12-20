@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "SessionStart": [
+      { "type": "command", "command": "node .github/hooks/memory-session-start.js", "timeout": 20 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "node .github/hooks/memory-stop-check.js", "timeout": 15 }
+    ],
+    "PreCompact": [
+      { "type": "command", "command": "node .github/hooks/memory-precompact.js", "timeout": 10 }
+    ]
+  }
+}
